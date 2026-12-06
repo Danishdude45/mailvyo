@@ -237,6 +237,7 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
     const seg = path.split("/").filter(Boolean);
+    if (url.hostname.startsWith("www.")) return Response.redirect(`https://${url.hostname.slice(4)}${path}${url.search}`, 301);
     try {
       await ensure(env);
       if (seg[0] === "o" && seg[1]) return open(seg[1].replace(/\.gif$/, ""), env, ctx, request);
