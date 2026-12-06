@@ -1,0 +1,19 @@
+{
+  "name": "mailvyo",
+  "version": "1.0.0",
+  "description": "Email campaigns and Shopify automations (welcome, abandoned checkout, post-purchase, winback) that send through your own Resend account. Runs on Cloudflare Workers and D1.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node test/run.mjs",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "miniflare": "^3.20250718.3",
+    "wrangler": "^3.100.0"
+  }
+}

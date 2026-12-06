@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mailvyo: send the newsletter, automate the follow-up</title>
+<meta name="description" content="Mailvyo sends your newsletter and runs the Shopify follow-up emails after it: welcome, abandoned checkout, post-purchase and winback. $9 a month, sent through your own Resend account.">
+<meta name="theme-color" content="#14233a">
+<link rel="icon" href="/icon.svg"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="manifest" href="/manifest.webmanifest">
+<script>/*CONFIG*/</script>
+<meta property="og:title" content="Mailvyo: send the newsletter, automate the follow-up">
+<meta property="og:description" content="Email campaigns and the customer journeys that follow, in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f6f1e7;--card:#fbf8f2;--navy:#14233a;--ink:#14233a;--red:#e2401c;--red-ink:#c7340f;--muted:#4c5566;--rule:#14233a;--soft:#d9d0c0;--grid:#e6f1f6;--gridline:#bcdcea;
+--sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--serif:"Newsreader",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(18px,2.6vw,40px)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--cream)}
+.bar{display:flex;align-items:center;gap:24px;height:78px;border-bottom:2px solid var(--rule)}
+.logo{display:flex;align-items:center;gap:12px;font:800 34px/1 var(--sans);letter-spacing:-.045em;text-decoration:none;color:var(--navy)}
+.logo svg{width:42px;height:30px;flex:none}
+nav.main{display:flex;gap:clamp(24px,4vw,60px);margin-left:auto;margin-right:auto}
+nav.main a,.login{font-weight:500;font-size:20px;text-decoration:none}
+nav.main a:hover,.login:hover{text-decoration:underline;text-underline-offset:5px}
+.right{display:flex;align-items:center;gap:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;font-size:20px;padding:0 26px;min-height:50px;border-radius:3px;border:0;cursor:pointer;font-family:var(--sans)}
+.btn:hover{background:#0b1626}
+.btn svg,.link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.link{font-weight:500;font-size:22px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:clamp(18px,1.6vw,28px);padding-top:clamp(28px,2.4vw,36px);align-items:start}
+main{overflow-x:clip}
+.hero-copy{padding-top:clamp(18px,2vw,30px)}
+h1{margin:0;font:800 clamp(52px,6.6vw,104px)/.93 var(--sans);letter-spacing:-.055em;color:var(--navy)}
+h1 em{display:block;font:italic 600 clamp(52px,6.5vw,102px)/.98 var(--serif);letter-spacing:-.035em;color:var(--red);margin:6px 0 0 -6px}
+.lede{font-size:clamp(19px,1.75vw,27px);line-height:1.38;margin:30px 0 34px;max-width:590px}
+.ctas{display:flex;gap:40px;align-items:center;flex-wrap:wrap;margin-bottom:40px}
+.ctas .btn{font-size:clamp(20px,1.8vw,27px);min-height:60px;padding:0 36px}
+/* hero visual */
+.stage{position:relative;background-color:var(--grid);background-image:linear-gradient(var(--gridline) 1px,transparent 1px),linear-gradient(90deg,var(--gridline) 1px,transparent 1px);background-size:15px 15px;border:1px solid #cfe3ee;min-height:clamp(480px,44vw,680px);overflow:hidden}
+.waves{position:absolute;right:22px;top:16px;width:clamp(110px,10vw,160px)}
+.preview{position:absolute;left:5.5%;top:6%;width:61%;background:var(--card);border-radius:8px;box-shadow:0 18px 40px rgba(20,35,58,.16),0 2px 6px rgba(20,35,58,.1);padding:0 0 22px}
+.pv-top{display:flex;align-items:center;gap:22px;padding:14px 22px 12px;border-bottom:2px solid var(--navy);margin:0 0 22px;font:500 clamp(15px,1.4vw,22px)/1.2 var(--serif)}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--red)}
+.pv-title{font:500 clamp(40px,4.8vw,74px)/1 var(--serif);letter-spacing:-.025em;margin:0 22px 18px}
+.pv-photo{display:block;margin:0 22px;width:calc(100% - 44px);aspect-ratio:444/346;object-fit:cover;background:#d9c7b6}
+.pv-link{display:inline-flex;align-items:center;gap:10px;margin:16px 22px 0 38px;font:italic 500 clamp(18px,1.7vw,26px)/1.2 var(--serif);text-decoration:none;border-bottom:2.5px solid var(--red);padding:0 2px 6px}
+.pv-link svg{width:18px;height:18px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round}
+.flow{position:absolute;right:3%;top:39%;width:44%;max-width:340px;background:var(--card);border-radius:8px;box-shadow:0 18px 40px rgba(20,35,58,.18),0 2px 6px rgba(20,35,58,.1);padding:18px 18px 20px}
+.flow-h{display:flex;justify-content:space-between;align-items:center;font:500 clamp(18px,1.75vw,27px)/1.15 var(--serif);padding:0 6px 12px;border-bottom:2px solid var(--navy);margin-bottom:22px}
+.flow-h i{width:11px;height:11px;border-radius:50%;background:var(--red)}
+.node{display:flex;align-items:center;gap:16px;border:1.5px solid var(--navy);border-radius:5px;padding:14px 18px;font:400 clamp(15px,1.35vw,21px)/1.2 var(--serif)}
+.node svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--navy);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.arrow{display:flex;justify-content:center;height:36px}
+.arrow svg{width:16px;height:36px;fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* band */
+.band{background:var(--navy);color:#fff;margin-top:clamp(24px,2vw,34px)}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);align-items:center;padding-top:44px;padding-bottom:44px}
+.band h2{margin:0;font:500 clamp(34px,3.5vw,56px)/1.02 var(--serif);letter-spacing:-.03em;padding-right:28px}
+.band h2 span{white-space:nowrap}
+.band .col{border-left:1.5px solid #8b97a8;padding:4px 0 4px clamp(20px,3vw,48px);min-height:120px;display:flex;flex-direction:column;justify-content:center}
+.band .col h3{display:flex;align-items:center;gap:22px;margin:0 0 10px;font:500 clamp(26px,2.5vw,40px)/1.1 var(--serif);letter-spacing:-.02em}
+.band .col h3 svg{width:54px;height:40px;flex:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.band .col p{margin:0;font-size:clamp(17px,1.5vw,23px);line-height:1.35;color:#e8ecf2}
+.band a{text-decoration:none}.band a:hover h3{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
+/* sections */
+section.part{padding:clamp(56px,6vw,96px) 0;border-bottom:2px solid var(--rule)}
+.kicker{display:inline-block;font:600 15px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink);margin-bottom:18px}
+h2.big{margin:0 0 18px;font:800 clamp(38px,4.4vw,66px)/1 var(--sans);letter-spacing:-.045em}
+h2.big em{font:italic 600 1.02em/1 var(--serif);color:var(--red);letter-spacing:-.03em}
+.intro{font-size:clamp(18px,1.5vw,23px);max-width:760px;margin:0 0 40px;color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--rule)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--rule)}
+.item{padding:26px 28px 30px 0}
+.item+.item{padding-left:28px;border-left:1.5px solid var(--soft)}
+.item h3{margin:0 0 8px;font:500 clamp(23px,1.9vw,30px)/1.15 var(--serif);letter-spacing:-.015em}
+.item p{margin:0;color:var(--muted);font-size:17px}
+.item .when{display:block;font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red-ink);margin-bottom:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.guards{list-style:none;margin:0;padding:0;border-top:2px solid var(--rule)}
+.guards li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1.5px solid var(--soft)}
+.guards svg{width:30px;height:30px;fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.guards b{display:block;font:500 22px/1.2 var(--serif);margin-bottom:3px}
+.guards span{color:var(--muted)}
+/* pricing + signup */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--rule);background:var(--card)}
+.price>div{padding:clamp(26px,3vw,44px)}
+.price>div+div{border-left:2px solid var(--rule)}
+.price .amt{font:800 clamp(56px,6vw,88px)/1 var(--sans);letter-spacing:-.05em}
+.price .amt small{font:italic 500 .34em var(--serif);letter-spacing:0;color:var(--muted);margin-left:8px}
+.price ul{margin:22px 0 0;padding:0;list-style:none}
+.price li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid var(--soft)}
+.price li:before{content:"";position:absolute;left:4px;top:17px;width:12px;height:7px;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg)}
+form.join{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+form.join input[type=email]{flex:1;min-width:220px;min-height:56px;border:2px solid var(--navy);border-radius:3px;background:#fff;padding:0 16px;font:500 19px var(--sans);color:var(--navy)}
+form.join .btn{min-height:56px}
+.pt{font:500 clamp(28px,2.4vw,38px)/1.1 var(--serif);letter-spacing:-.02em;margin:0 0 10px}.pm{margin:0;color:var(--muted)}.pm a{color:var(--navy)}
+.self{margin-top:34px;padding-top:26px;border-top:1px solid var(--soft)}.self .pt{font-size:clamp(22px,1.8vw,28px)}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.msg{min-height:24px;margin-top:12px;font-weight:600}.msg.ok{color:#2f6b3a}.msg.err{color:var(--red-ink)}
+footer{padding:34px 0 46px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+/* responsive */
+@media (max-width:1100px){nav.main{gap:28px}nav.main a,.login{font-size:18px}.right{gap:20px}.btn{font-size:18px}}
+@media (max-width:980px){
+.hero{grid-template-columns:1fr}
+.stage{min-height:0;height:clamp(460px,92vw,700px)}
+.band .wrap{grid-template-columns:1fr 1fr}.band h2{grid-column:1/-1;padding:0 0 26px}
+.band .col:first-of-type{border-left:0;padding-left:0}
+.grid4{grid-template-columns:1fr 1fr}.grid4 .item:nth-child(3){border-left:0;padding-left:0}.grid4 .item:nth-child(n+3){border-top:1.5px solid var(--soft)}
+.split{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+nav.main{display:none}.right{margin-left:auto;gap:16px}.login{font-size:17px}
+.bar{height:64px}.logo{font-size:28px}.logo svg{width:34px;height:24px}
+.right .btn{font-size:16px;min-height:42px;padding:0 14px}
+.ctas{gap:24px}.ctas .btn{width:100%;justify-content:center}
+h1 em{margin-left:-3px}
+.stage{height:auto;padding:18px 12px 22px}
+.preview{position:relative;left:auto;top:auto;width:90%}
+.flow{position:relative;right:auto;top:auto;width:74%;margin:-96px 0 0 auto}
+.band h2 span{white-space:normal}
+.node{padding:10px 12px;gap:10px}.node svg{width:24px;height:24px}.arrow{height:24px}.arrow svg{height:24px}
+.band .wrap{grid-template-columns:1fr}.band .col{border-left:0;padding:18px 0;border-top:1.5px solid #3c4a5f;min-height:0}
+.grid3,.grid4{grid-template-columns:1fr}.item,.item+.item{padding:22px 0;border-left:0}.item+.item{border-top:1.5px solid var(--soft)}
+.price{grid-template-columns:1fr}.price>div+div{border-left:0;border-top:2px solid var(--rule)}
+}
+@media (max-width:420px){.right .btn{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Mailvyo home"><svg viewBox="0 0 42 30" aria-hidden="true"><rect x="1" y="1" width="40" height="28" rx="3" fill="#e2401c"/><path d="M3 4l18 13L39 4" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/></svg>mailvyo</a>
+    <nav class="main" aria-label="Main"><a href="#campaigns">Campaigns</a><a href="#automations">Automations</a><a href="#pricing">Pricing</a></nav>
+    <div class="right"><a class="login" href="/login">Log in</a><a class="btn" href="#start">Get started <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+  </div>
+</header>
+<main>
+<div class="wrap hero">
+  <div class="hero-copy">
+    <h1>Send the newsletter.<em>Automate the follow-up.</em></h1>
+    <p class="lede">Create email campaigns and build the customer journeys that follow, all in Mailvyo.</p>
+    <div class="ctas"><a class="btn" href="#start">Get started <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a class="link" href="#campaigns">Explore the platform</a></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <svg class="waves" viewBox="0 0 160 70"><g fill="none" stroke="#e2401c" stroke-width="2.4" stroke-linecap="round"><path d="M2 14c13-10 26-10 39 0s26 10 39 0 26-10 39 0 26 10 39 0"/><path d="M2 30c13-10 26-10 39 0s26 10 39 0 26-10 39 0 26 10 39 0"/><path d="M2 46c13-10 26-10 39 0s26 10 39 0 26-10 39 0 26 10 39 0"/><path d="M2 62c13-10 26-10 39 0s26 10 39 0 26-10 39 0 26 10 39 0"/></g></svg>
+    <div class="preview">
+      <div class="pv-top"><span class="dots"><i></i><i></i><i></i></span>Campaign preview</div>
+      <div class="pv-title">Sunday Roast</div>
+      <img class="pv-photo" src="/hero.webp" alt="" width="444" height="346">
+      <span class="pv-link">Shop the roast <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+    </div>
+    <div class="flow">
+      <div class="flow-h">Follow-up flow <i></i></div>
+      <div class="node"><svg viewBox="0 0 32 32"><path d="M13 12l11 4-5 2 4 5-2 2-4-5-2 5z"/><path d="M9 3v4M3 9h4M4.5 4.5l3 3M15 4.5l-2.5 2.5M4.5 15l2.5-2.5"/></svg>Clicks shop link</div>
+      <div class="arrow"><svg viewBox="0 0 16 36"><path d="M8 2v30M3 26l5 6 5-6"/></svg></div>
+      <div class="node"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg>Wait 1 day</div>
+      <div class="arrow"><svg viewBox="0 0 16 36"><path d="M8 2v30M3 26l5 6 5-6"/></svg></div>
+      <div class="node"><svg viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="1.5"/><path d="M3 8l13 10L29 8"/></svg>Send brew guide</div>
+    </div>
+  </div>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <h2><span>One audience.</span><br><span>Two ways to reach them.</span></h2>
+    <a class="col" href="#campaigns"><h3><svg viewBox="0 0 54 40"><rect x="3" y="4" width="48" height="32" rx="2"/><path d="M3 5l24 18L51 5"/></svg>Campaigns</h3><p>Send a newsletter to your list.</p></a>
+    <a class="col" href="#automations"><h3><svg viewBox="0 0 54 40"><rect x="20" y="2" width="14" height="10" rx="1.5"/><rect x="3" y="28" width="14" height="10" rx="1.5"/><rect x="37" y="28" width="14" height="10" rx="1.5"/><path d="M27 12v8M10 28v-8h34v8"/></svg>Automations</h3><p>Follow up when a subscriber takes action.</p></a>
+  </div>
+</div>
+
+<section class="part" id="campaigns">
+  <div class="wrap">
+    <span class="kicker">Campaigns</span>
+    <h2 class="big">Your newsletter, <em>sent properly.</em></h2>
+    <p class="intro">Write it, or paste the HTML you already have. Mailvyo handles the sending, the list and the numbers.</p>
+    <div class="grid4">
+      <div class="item"><h3>Paste or write</h3><p>Bring your own HTML or start from a layout. A live preview shows it on desktop and phone before it goes out.</p></div>
+      <div class="item"><h3>Engaged first</h3><p>Send to everyone, or only the people most likely to open. Schedule it for later in your own time zone.</p></div>
+      <div class="item"><h3>A clean list</h3><p>Bounces, spam complaints and unsubscribes come off the list by themselves. One click unsubscribes, as inboxes now require.</p></div>
+      <div class="item"><h3>Honest numbers</h3><p>Opens and clicks from email security scanners are filtered out, so the stats show people, not robots.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="automations">
+  <div class="wrap">
+    <span class="kicker">Automations</span>
+    <h2 class="big">The follow-up <em>runs itself.</em></h2>
+    <p class="intro">Connect your Shopify store and Mailvyo sends the right email when a customer signs up, leaves checkout, buys or goes quiet.</p>
+    <div class="grid4">
+      <div class="item"><span class="when">When they sign up</span><h3>Welcome</h3><p>Say hello and show them where to start.</p></div>
+      <div class="item"><span class="when">When they leave checkout</span><h3>Abandoned checkout</h3><p>Bring them back to the cart they left, with the items and the total.</p></div>
+      <div class="item"><span class="when">After they buy</span><h3>Post-purchase</h3><p>Thank them, help them use it, and remind them when it is time to reorder.</p></div>
+      <div class="item"><span class="when">When they go quiet</span><h3>Winback</h3><p>Reach customers who have not ordered in a while.</p></div>
+    </div>
+    <div class="split" style="margin-top:56px">
+      <div><h3 style="font:500 clamp(30px,2.6vw,42px)/1.08 var(--serif);letter-spacing:-.02em;margin:0 0 14px">Built so you never send the wrong email.</h3><p class="intro" style="margin:0">Every email is checked against the latest store data the moment before it goes out.</p></div>
+      <ul class="guards">
+        <li><svg viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 7-8"/></svg><div><b>Consent first</b><span>Marketing flows only reach people who said yes to email. An unsubscribe stops everything at once.</span></div></li>
+        <li><svg viewBox="0 0 32 32"><path d="M6 16h20M18 8l8 8-8 8"/></svg><div><b>Stops when they buy</b><span>An order ends the abandoned-checkout and winback emails for that person.</span></div></li>
+        <li><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg><div><b>Never too much</b><span>No one gets more than one follow-up email in 16 hours.</span></div></li>
+        <li><svg viewBox="0 0 32 32"><path d="M4 26h24M8 22V14M14 22V9M20 22V12M26 22V5"/></svg><div><b>Warm-up built in</b><span>New senders start small and grow every few days, so mail lands in the inbox.</span></div></li>
+        <li><svg viewBox="0 0 32 32"><path d="M16 4v24M21 9c-1-2-3-3-5-3-3 0-5 2-5 4 0 6 10 3 10 9 0 2-2 4-5 4-2 0-4-1-5-3"/></svg><div><b>Revenue per email</b><span>See which email brought the order back, not just who opened it.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="part" id="pricing">
+  <div class="wrap">
+    <span class="kicker">Pricing</span>
+    <h2 class="big">One price. <em>Your own sending.</em></h2>
+    <div class="price" id="start">
+      <div>
+        <div class="amt">$9<small>a month per store</small></div>
+        <ul><li>Campaigns and all four automations</li><li>Shopify connection</li><li>Up to 10,000 contacts, then $29 a month</li><li>Bounce, spam and unsubscribe handling</li><li>Opens, clicks and revenue per email</li><li>Sends through your own Resend account. You pay Resend for sending; their free plan covers small stores.</li></ul>
+      </div>
+      <div>
+        <div id="cta-open" hidden>
+          <h3 class="pt">Try it free for 14 days</h3>
+          <p class="pm">No card needed to start. Connect Resend and Shopify, and your automations are ready to switch on.</p>
+          <p style="margin:22px 0 0"><a class="btn" href="/signup">Start your free trial <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+        </div>
+        <div id="cta-wait">
+          <h3 class="pt">Get early access</h3>
+          <p class="pm">Mailvyo is opening to a first group of stores. Leave your email and we will send you an invite. <a href="/signup">Have an invite?</a></p>
+          <form class="join" id="join" novalidate>
+            <label class="hp" aria-hidden="true">Company <input name="company" tabindex="-1" autocomplete="off"></label>
+            <input type="email" name="email" placeholder="you@yourstore.com" aria-label="Email address" required autocomplete="email">
+            <button class="btn" type="submit">Join the list <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+          </form>
+          <div class="msg" id="join-msg" role="status"></div>
+        </div>
+        <div class="self">
+          <h3 class="pt">Or run it yourself, free</h3>
+          <p class="pm">Mailvyo is open source under the MIT license. Deploy it to your own Cloudflare account and it costs you nothing. <span id="gh">The code goes public on GitHub at launch.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Mailvyo</span><span><a href="#campaigns">Campaigns</a> · <a href="#automations">Automations</a> · <a href="#pricing">Pricing</a> · <a href="/login">Log in</a></span></div></footer>
+<script>
+(function () {
+  const mv = window.MV || {};
+  const open = !mv.inviteOnly && !mv.selfHosted;
+  if (open) { document.getElementById("cta-open").hidden = false; document.getElementById("cta-wait").hidden = true; }
+  document.querySelectorAll('a.btn[href="#start"]').forEach((a) => { if (mv.signedIn) { a.href = "/app"; a.firstChild.textContent = "Open Mailvyo "; } else if (open) a.href = "/signup"; });
+  if (mv.signedIn) document.querySelectorAll('a[href="/login"]').forEach((a) => { a.href = "/app"; a.textContent = "Open app"; });
+  if (mv.github) document.getElementById("gh").innerHTML = 'The code is on <a href="' + mv.github + '">GitHub</a>.';
+})();
+document.getElementById("join").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const f = e.target, m = document.getElementById("join-msg"), b = f.querySelector("button");
+  const email = f.email.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { m.className = "msg err"; m.textContent = "Enter a valid email address."; return; }
+  b.disabled = true; m.className = "msg"; m.textContent = "Adding you…";
+  try {
+    const r = await fetch("/join", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, company: f.company.value, source: location.search.slice(0, 120) }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "Something went wrong. Try again.");
+    m.className = "msg ok"; m.textContent = "You are on the list. We will email you when your invite is ready.";
+    f.reset();
+  } catch (err) { m.className = "msg err"; m.textContent = err.message; }
+  b.disabled = false;
+});
+</script>
+</body>
+</html>
