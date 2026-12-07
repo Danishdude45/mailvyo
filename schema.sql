@@ -192,6 +192,17 @@ CREATE TABLE IF NOT EXISTS mx_cache (
   domain TEXT PRIMARY KEY, kind TEXT, checked_at TEXT
 );
 
+-- Visits to the public pages (hosted mailvyo.com only), for the owner's Site traffic page.
+CREATE TABLE IF NOT EXISTS visits (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  vid TEXT NOT NULL, ts TEXT NOT NULL, path TEXT NOT NULL,
+  ref TEXT, utm TEXT, country TEXT, org TEXT, ua TEXT, who TEXT,
+  kind TEXT NOT NULL, bot TEXT,                     -- browser | signed_in | crawler | preview | script | cloud
+  js INTEGER NOT NULL DEFAULT 0, engaged INTEGER NOT NULL DEFAULT 0, clicks TEXT
+);
+CREATE INDEX IF NOT EXISTS visits_ts ON visits (ts);
+CREATE INDEX IF NOT EXISTS visits_vid ON visits (vid);
+
 -- Self-host settings kept by the app itself (a generated ENC_KEY, the public address).
 CREATE TABLE IF NOT EXISTS meta (
   k TEXT PRIMARY KEY,

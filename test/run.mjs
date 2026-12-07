@@ -368,6 +368,38 @@ const pk = await pw.dispatchFetch(H + "/api/settings/resend", { method: "POST", 
 ok(p1.status === 200 && pk.status === 200, "a plain-text ENC_KEY works too");
 await pw.dispose();
 
+/* ---------------- site traffic (owner only) ---------------- */
+console.log("site traffic");
+const st = mk({ OWNER_ACCOUNT: "1" });
+const stf = (p, h, b, c) => st.dispatchFetch(H + p, { cf: { asOrganization: "Comcast Cable Communications", country: "US" }, method: b ? "POST" : "GET", headers: { ...(h || {}), ...(c ? { cookie: "mv=" + c } : {}) }, body: b ? JSON.stringify(b) : undefined, redirect: "manual" });
+const so = await stf("/api/auth/signup", { "content-type": "application/json" }, { email: "owner@site.test", password: "longenough1", store_name: "Owner" });
+const soc = (so.headers.get("set-cookie") || "").match(/mv=([^;]*)/)[1];
+const hp = await (await stf("/", HUMAN)).text();
+const vidm = hp.match(/"vid":"([^"]+)"/);
+ok(vidm && hp.includes('navigator.sendBeacon("/t/v"'), "home page carries a visit id and the beacon");
+await stf("/", { "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" });
+await stf("/", { "user-agent": "curl/8.4.0" });
+await stf("/", { "user-agent": "LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)" });
+await stf("/", HUMAN);  // a browser that never runs the page
+await stf("/", HUMAN, null, soc);  // the owner, signed in
+await new Promise((res) => setTimeout(res, 80));
+ok((await stf("/t/v", { "content-type": "text/plain" }, { v: vidm[1], k: "engaged" })).status === 204, "beacon accepted");
+await stf("/t/v", { "content-type": "text/plain" }, { v: vidm[1], k: "click", x: "buy" });
+await stf("/t/v", { "content-type": "text/plain" }, { v: vidm[1], k: "click", x: "evil" });
+const tr = await (await stf("/api/platform/traffic?days=7&tz=300", {}, null, soc)).json();
+ok(tr.totals.people === 1 && tr.totals.people_u === 1 && tr.totals.engaged === 1, "one person counted", tr.totals);
+ok(tr.totals.crawler === 1 && tr.totals.script === 1 && tr.totals.preview === 1 && tr.totals.nojs === 1 && tr.totals.signed_in === 1, "bots sorted: crawler, script, link preview, never ran the page; owner left out", tr.totals);
+ok(tr.clicks.buy === 1 && tr.series.length === 7 && tr.bots.some((b) => b.name === "Google") && tr.bots.some((b) => b.name === "LinkedIn"), "clicks, days and bot names", { c: tr.clicks, b: tr.bots });
+const vrow = await (await st.getD1Database("DB")).prepare("SELECT clicks FROM visits WHERE vid = ?").bind(vidm[1]).first();
+ok(vrow.clicks === "buy", "only known clicks are stored");
+ok((await stf("/api/platform/traffic", {}, null, soc + "x")).status === 401, "traffic needs a session");
+await stf("/api/auth/logout", { "content-type": "application/json" }, {}, soc);
+await st.dispose();
+const sht = mk({ SELF_HOSTED: "1" });
+const shh = await (await sht.dispatchFetch(H + "/login", { headers: HUMAN })).text();
+ok(!shh.includes("sendBeacon"), "self-hosted copies do not track visits");
+await sht.dispose();
+
 await mf.dispose();
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
