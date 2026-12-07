@@ -405,9 +405,10 @@ h1 em{margin-left:-3px}
         <span class="plan-k">Hosted</span>
         <div class="amt">$9<small>a month per store</small></div>
         <p class="pm">We run it, update it and keep it working. You just send.</p>
-        <ul><li>Campaigns, all four automations, Engagement and Delivery</li><li>Shopify connection</li><li>Connect Claude to write and check your emails</li><li>Up to 10,000 contacts, then $29 a month</li><li>Updates and fixes included</li><li>14-day free trial, no card needed</li></ul>
+        <ul><li>Campaigns, all four automations, Engagement and Delivery</li><li>Shopify connection</li><li>Connect Claude to write and check your emails</li><li>Up to 10,000 contacts, then $29 a month</li><li>Updates and fixes included</li><li>14 days free, then $9 a month. Cancel any time</li></ul>
         <div id="cta-open" hidden>
-          <p style="margin:26px 0 0"><a class="btn" href="/signup">Start your free trial <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+          <p style="margin:26px 0 0"><a class="btn" data-buy href="/buy">Start your 14-day free trial <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+          <p class="pm" style="margin-top:12px;font-size:15px">Card at checkout. Nothing is charged for 14 days, and you can cancel any time.</p>
         </div>
         <div id="cta-wait">
           <p class="pm" style="margin-top:24px">Mailvyo is opening to a first group of stores. Leave your email and we will send you an invite. <a href="/signup">Have an invite?</a></p>
@@ -442,6 +443,7 @@ npx wrangler deploy   # after the 3 setup steps in the README</code></pre>
       <details><summary>Do I need Shopify?</summary><p>Only for the automations and revenue tracking. Campaigns, Engagement and Delivery work with any list you import.</p></details>
       <details><summary>Can I move over from Mailchimp or Klaviyo?</summary><p>Yes. Export your list as a CSV and import it. Only bring people who said yes to your email. Anyone who unsubscribed here stays off.</p></details>
       <details><summary>What happens if I stop paying?</summary><p>Sending pauses at the end of your plan. Your account, your list and your stats stay, and you can export everything. You can also move to the free self-hosted version.</p></details>
+      <details><summary>How does the free trial work?</summary><p>You add a card at checkout and get 14 days free. Cancel in Settings before the trial ends and you pay nothing. After that it is $9 a month per store, or $29 once a store passes 10,000 contacts.</p></details>
       <details><summary>How does Claude work with Mailvyo?</summary><p>Mailvyo has a built-in connector (an MCP server). Add https://mailvyo.com/mcp as a custom connector in Claude, log in and click Allow. Claude can then read your results, write and edit campaigns and automation emails, run the spam check and send you tests. It can only send a campaign to customers after you tell it to, and it never sees your Resend key or Shopify token.</p></details>
       <details><summary>Is the open-source version limited?</summary><p>No. It is the same app with billing switched off. You host it, update it and support it yourself.</p></details>
     </div>
@@ -452,9 +454,9 @@ npx wrangler deploy   # after the 3 setup steps in the README</code></pre>
 <script>
 (function () {
   const mv = window.MV || {};
-  const open = !mv.inviteOnly && !mv.selfHosted;
-  if (open) { document.getElementById("cta-open").hidden = false; document.getElementById("cta-wait").hidden = true; }
-  document.querySelectorAll('a.btn[href="#start"]').forEach((a) => { if (mv.signedIn) { a.href = "/app"; a.firstChild.textContent = "Open Mailvyo "; } else if (open) a.href = "/signup"; });
+  const open = (!mv.inviteOnly || mv.buy) && !mv.selfHosted;
+  if (open) { document.getElementById("cta-open").hidden = false; document.getElementById("cta-wait").hidden = true; if (!mv.buy) document.querySelectorAll("[data-buy]").forEach((x) => (x.href = "/signup")); }
+  document.querySelectorAll('a.btn[href="#start"]').forEach((a) => { if (mv.signedIn) { a.href = "/app"; a.firstChild.textContent = "Open Mailvyo "; } else if (open) a.href = mv.buy ? "/buy" : "/signup"; });
   if (mv.signedIn) document.querySelectorAll('a[href="/login"]').forEach((a) => { a.href = "/app"; a.textContent = "Open app"; });
   if (mv.github) document.getElementById("gh").innerHTML = '<a class="btn" href="' + mv.github + '">View on GitHub</a>';
 })();
