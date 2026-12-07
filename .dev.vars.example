@@ -1,0 +1,3 @@
+# Any long random password (32+ characters). It seals your stored Resend and Shopify keys and signs tracking links.
+# Keep a copy somewhere safe: changing it later breaks old links and stored keys. Leave it empty and Mailvyo makes one for you.
+ENC_KEY=

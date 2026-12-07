@@ -189,7 +189,13 @@ h1 em{margin-left:-3px}
 .plan li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid var(--soft)}
 .plan li:before{content:"";position:absolute;left:4px;top:17px;width:12px;height:7px;border-left:2.5px solid var(--red);border-bottom:2.5px solid var(--red);transform:rotate(-45deg)}
 .code{max-width:100%;margin:26px 0 14px;background:var(--navy);color:#e9eef6;border-radius:4px;padding:16px 18px;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
-#gh .btn{margin-top:4px}
+.dbtn{display:flex;align-items:center;gap:16px;margin:28px 0 14px;padding:16px 22px;max-width:440px;border-radius:6px;background:var(--navy);color:#fff;text-decoration:none;box-shadow:0 4px 0 #0b1626;transition:transform .12s,box-shadow .12s}
+.dbtn[hidden]{display:none}
+.dbtn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #0b1626}.dbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #0b1626}
+.dbtn svg{flex:none;color:#f6f1e7}
+.dbtn b{display:block;font:700 21px/1.1 var(--sans);letter-spacing:-.01em}
+.dbtn small{display:block;margin-top:4px;font:italic 500 16px/1.2 var(--serif);color:#c9d3e3}
+#gh a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .fine{margin:18px 0 0;color:var(--muted);font-size:15px}
 .faqwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(30px,5vw,80px)}
 .faq{border-top:2px solid var(--rule)}
@@ -425,10 +431,8 @@ h1 em{margin-left:-3px}
         <div class="amt">Free<small>MIT license</small></div>
         <p class="pm">The same app, on your own Cloudflare account. You run it, you own all of it.</p>
         <ul><li>Every feature of the hosted version, Claude connector included</li><li>Deploys to Cloudflare Workers and D1; the free plan covers small stores</li><li>Your data never leaves your own account</li><li>Use your own link domain for tracked links</li><li>Change anything. MIT lets you modify it, use it for clients and sell it</li></ul>
-        <pre class="code" aria-label="Install"><code>git clone https://github.com/Danishdude45/mailvyo
-cd mailvyo &amp;&amp; npm install
-npx wrangler deploy   # after the 3 setup steps in the README</code></pre>
-        <p class="pm" id="gh-line"><span id="gh">The code goes public on GitHub at launch.</span></p>
+        <a class="dbtn" id="deploy-btn" href="https://deploy.workers.cloudflare.com/?url=https://github.com/Danishdude45/mailvyo" hidden><svg viewBox="0 0 32 22" width="34" height="24" aria-hidden="true"><path d="M25.6 9.3A9.5 9.5 0 0 0 7.4 7.1 7.3 7.3 0 0 0 7.8 21.7h17.4a6.2 6.2 0 0 0 .4-12.4Z" fill="currentColor"/><path d="M16 17.5v-8m-3.6 3.6L16 9.5l3.6 3.6" stroke="#14233a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Deploy to Cloudflare</b><small>One click. Free on your own account.</small></span></a>
+        <p class="pm" id="gh-line"><span id="gh">The code goes public on GitHub at launch, with a one-click Deploy to Cloudflare button.</span></p>
       </div>
     </div>
     <p class="fine">Both send through your own Resend account. You pay Resend for sending; their free plan covers small lists.</p>
@@ -458,7 +462,7 @@ npx wrangler deploy   # after the 3 setup steps in the README</code></pre>
   if (open) { document.getElementById("cta-open").hidden = false; document.getElementById("cta-wait").hidden = true; if (!mv.buy) document.querySelectorAll("[data-buy]").forEach((x) => (x.href = "/signup")); }
   document.querySelectorAll('a.btn[href="#start"]').forEach((a) => { if (mv.signedIn) { a.href = "/app"; a.firstChild.textContent = "Open Mailvyo "; } else if (open) a.href = mv.buy ? "/buy" : "/signup"; });
   if (mv.signedIn) document.querySelectorAll('a[href="/login"]').forEach((a) => { a.href = "/app"; a.textContent = "Open app"; });
-  if (mv.github) document.getElementById("gh").innerHTML = '<a class="btn" href="' + mv.github + '">View on GitHub</a>';
+  if (mv.github) { const d = document.getElementById("deploy-btn"); d.href = "https://deploy.workers.cloudflare.com/?url=" + mv.github; d.hidden = false; document.getElementById("gh").innerHTML = 'It copies the code to your GitHub, creates the database and deploys it. <a href="' + mv.github + '">See the code on GitHub</a>.'; }
 })();
 document.getElementById("join").addEventListener("submit", async (e) => {
   e.preventDefault();

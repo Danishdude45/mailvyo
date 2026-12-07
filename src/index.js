@@ -2,6 +2,7 @@
  * One Worker, one D1 database, a cron every minute. MIT licensed. */
 import { json, html, now, rows, readBody, sha256, randomId, EMAIL_RE, log, dayStart } from "./util.js";
 import { ensure, billing, selfHosted, TIER_LIMIT } from "./db.js";
+import { prepEnv } from "./setup.js";
 import * as auth from "./auth.js";
 import { loadWs, publicWs, saveBrand, connectResend, saveHookSecret, checkDomain, connectShopify, disconnectShopify, createWorkspace, listLog } from "./workspace.js";
 import { poll } from "./shopify.js";
@@ -77,6 +78,7 @@ async function apiResume(env, ws) {
 /* ----------------------------------- cron ----------------------------------- */
 async function tick(env) {
   await ensure(env);
+  env = await prepEnv(env);
   const t0 = Date.now();
   const BUDGET = +(env.TICK_BUDGET_MS || 40000);
   const list = await rows(env.DB.prepare(`SELECT * FROM workspaces WHERE resend_key IS NOT NULL OR shop_domain IS NOT NULL ORDER BY COALESCE(tick_at, '') LIMIT 500`));
@@ -240,6 +242,7 @@ export default {
     if (url.hostname.startsWith("www.")) return Response.redirect(`https://${url.hostname.slice(4)}${path}${url.search}`, 301);
     try {
       await ensure(env);
+      env = await prepEnv(env, url);
       if (seg[0] === "o" && seg[1]) return open(seg[1].replace(/\.gif$/, ""), env, ctx, request);
       if (seg[0] === "c" && seg[1] && seg[2]) return click(seg[1], seg[2], env, ctx, request);
       if (seg[0] === "u" && seg[1]) return unsubscribe(seg[1], request, env);

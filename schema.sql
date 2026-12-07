@@ -156,3 +156,9 @@ CREATE TABLE IF NOT EXISTS log (
   ws TEXT, ts TEXT NOT NULL, type TEXT NOT NULL, email TEXT, detail TEXT
 );
 CREATE INDEX IF NOT EXISTS log_ws ON log (ws, id);
+
+-- Self-host settings kept by the app itself (a generated ENC_KEY, the public address).
+CREATE TABLE IF NOT EXISTS meta (
+  k TEXT PRIMARY KEY,
+  v TEXT
+);

@@ -46,6 +46,8 @@ export async function signup(request, env, body) {
   let invite = null;
   if (selfHosted(env)) {
     if (count > 0 && env.ALLOW_SIGNUP !== "1") return json({ error: "Sign-up is closed on this Mailvyo. Ask its owner for an account." }, 403);
+    const owner = String(env.OWNER_EMAIL || "").trim().toLowerCase();
+    if (count === 0 && owner && owner !== email) return json({ error: "This Mailvyo is waiting for its owner. Sign up with the email set in OWNER_EMAIL." }, 403);
   } else if (env.INVITE_ONLY === "1") {
     const code = String(body.invite || "").trim().toUpperCase();
     invite = code ? await env.DB.prepare("SELECT * FROM invites WHERE code = ?").bind(code).first() : null;

@@ -336,6 +336,30 @@ const hb = await (await sh.dispatchFetch(H + "/api/home", { headers: { cookie: "
 ok(hb.billing.state === "self_hosted" && hb.billing.can_send, "self-hosted has no billing");
 await sh.dispose();
 
+/* one-click deploy: no ENC_KEY, no PUBLIC_BASE, OWNER_EMAIL set */
+console.log("one-click deploy");
+const oc = mk({ SELF_HOSTED: "1", ENC_KEY: "", PUBLIC_BASE: "", OWNER_EMAIL: "Boss@Self.test" });
+const ocf = (p, b, c) => oc.dispatchFetch(H + p, { method: b ? "POST" : "GET", headers: { "content-type": "application/json", ...(c ? { cookie: "mv=" + c } : {}) }, body: b ? JSON.stringify(b) : undefined });
+ok((await ocf("/api/auth/signup", { email: "first@self.test", password: "longenough1", store_name: "X" })).status === 403, "only OWNER_EMAIL can claim the owner account");
+const o1 = await ocf("/api/auth/signup", { email: "boss@self.test", password: "longenough1", store_name: "Boss Shop" });
+ok(o1.status === 200, "owner signs up");
+const odb = await oc.getD1Database("DB");
+const mk1 = await odb.prepare("SELECT v FROM meta WHERE k = 'enc_key'").first();
+const og = await odb.prepare("SELECT v FROM meta WHERE k = 'origin'").first();
+ok(mk1 && Buffer.from(mk1.v, "base64").length === 32, "encryption key made and kept when ENC_KEY is empty");
+ok(og && og.v === H, "public address kept from the first visit");
+const oca = (o1.headers.get("set-cookie") || "").match(/mv=([^;]*)/)[1];
+const okey = await ocf("/api/settings/resend", { key: "re_goodkey_1234567890" }, oca);
+const oset = await (await ocf("/api/settings", null, oca)).json();
+ok(okey.status === 200 && oset.hook_url && oset.hook_url.startsWith(H + "/hook/"), "Resend key sealed with the made key; webhook on the kept address", { s: okey.status, h: oset.hook_url });
+await oc.dispose();
+const pw = mk({ SELF_HOSTED: "1", ENC_KEY: "correct horse battery staple, any length" });
+const p1 = await pw.dispatchFetch(H + "/api/auth/signup", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "me@self.test", password: "longenough1", store_name: "Mine" }) });
+const pck = (p1.headers.get("set-cookie") || "").match(/mv=([^;]*)/)[1];
+const pk = await pw.dispatchFetch(H + "/api/settings/resend", { method: "POST", headers: { "content-type": "application/json", cookie: "mv=" + pck }, body: JSON.stringify({ key: "re_goodkey_1234567890" }) });
+ok(p1.status === 200 && pk.status === 200, "a plain-text ENC_KEY works too");
+await pw.dispose();
+
 await mf.dispose();
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

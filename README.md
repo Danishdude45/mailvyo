@@ -2,10 +2,14 @@
 
 Send the newsletter. Automate the follow-up.
 
-Mailvyo sends email campaigns and runs Shopify automations (welcome, abandoned checkout, post-purchase and winback) through **your own [Resend](https://resend.com) account**. It runs on Cloudflare Workers and D1, with a cron every minute.
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Danishdude45/mailvyo)
 
-- **Hosted:** [mailvyo.com](https://mailvyo.com), $9 a month per store (up to 10,000 contacts, then $29).
-- **Self-hosted:** free under the MIT license. Deploy it to your own Cloudflare account.
+One click puts your own copy on your Cloudflare account: the Worker, its database and the every-minute cron. Free under the MIT license. Or use the hosted version at [mailvyo.com](https://mailvyo.com) for $9 a month per store.
+
+Mailvyo sends email campaigns and runs Shopify automations (welcome, abandoned checkout, post-purchase and winback) through **your own [Resend](https://resend.com) account**. It runs on Cloudflare Workers and D1.
+
+- **Hosted:** [mailvyo.com](https://mailvyo.com), $9 a month per store (up to 10,000 contacts, then $29). 14 days free.
+- **Self-hosted:** free under the MIT license. Deploy it to your own Cloudflare account with the button above.
 
 ## What it does
 
@@ -16,32 +20,43 @@ Mailvyo sends email campaigns and runs Shopify automations (welcome, abandoned c
 - **Honest numbers:** opens and clicks from email security scanners are filtered out. Revenue is credited to the email a buyer clicked (or opened) in the 5 days before ordering.
 - **Clean list:** hard bounces, spam complaints and unsubscribes come off by themselves (Resend webhooks, signed and checked). One-click unsubscribe headers on every email.
 
-## Self-host in 10 minutes
+## Deploy in one click
 
-You need a Cloudflare account (the free plan works for small stores) and Node 20+.
+1. Click **Deploy to Cloudflare** above and sign in to Cloudflare (the free plan works for small stores).
+2. Cloudflare copies this repo to your GitHub, creates the `mailvyo` database and deploys the Worker. On the setup page:
+   - **OWNER_EMAIL:** your email address. Only this email can create the owner account.
+   - **ENC_KEY:** any long random password (32+ characters). Save a copy. Leave it empty and Mailvyo makes one for you.
+3. Open your new Worker's address (it ends in `workers.dev`), sign up with your owner email, and follow the setup steps in the app.
+
+Every push to your copy of the repo redeploys it, so you can pull in updates from this repo when you like.
+
+### Then, in the app
+
+1. **Resend:** create an API key with *Full access* and paste it in Settings. Mailvyo adds your sending domain and its webhook to your Resend account.
+2. **Sender:** set your From address and postal address. Add the DNS records Resend shows for your domain.
+3. **Shopify (optional):** in Shopify admin, *Settings → Apps → Develop apps → Build apps in Dev Dashboard*. Create an app with the `read_customers` and `read_orders` scopes, release it, install it on your store, then paste its Client ID and secret into Mailvyo.
+
+Mailvyo keeps the first public address it is opened on and uses it for tracking, unsubscribe and webhook links. If you later move it to your own domain (best: `https://mail.yourstore.com`), set `PUBLIC_BASE` to that address.
+
+## Deploy from the command line
+
+You need Node 20+ and a Cloudflare account.
 
 ```sh
 git clone https://github.com/Danishdude45/mailvyo && cd mailvyo
 npm install
-npx wrangler d1 create mailvyo           # copy the database_id into wrangler.toml
-openssl rand -base64 32 | npx wrangler secret put ENC_KEY
-npm run build && npx wrangler deploy
+npx wrangler deploy        # creates the D1 database on the first deploy
 ```
 
-Then open your Worker's address, create your account (the first account is the owner; sign-up closes after that), and follow the setup steps in the app:
-
-1. **Resend:** create an API key with *Full access* and paste it in Settings. Mailvyo adds your sending domain and its webhook to your Resend account.
-2. **Sender:** set your From address and postal address. Add the DNS records Resend shows for your domain.
-3. **Shopify:** in Shopify admin, *Settings → Apps → Develop apps → Build apps in Dev Dashboard*. Create an app with the `read_customers` and `read_orders` scopes, release it, install it on your store, then paste its Client ID and secret into Mailvyo.
-
-Set `PUBLIC_BASE` in `wrangler.toml` to the address your Worker answers on (a custom domain such as `https://mail.yourstore.com` is best), because tracking and unsubscribe links use it.
+Optional: set your own key with `openssl rand -base64 32 | npx wrangler secret put ENC_KEY`, and set `OWNER_EMAIL` in `wrangler.toml` before the first deploy.
 
 ### Settings (wrangler vars and secrets)
 
 | Name | What it does |
 | --- | --- |
-| `ENC_KEY` (secret) | 32 random bytes, base64. Encrypts stored keys and signs tracking links. Keep it safe; changing it breaks old links and stored keys. |
-| `PUBLIC_BASE` | The public address of your Mailvyo. |
+| `ENC_KEY` (secret) | Encrypts stored keys and signs tracking links. 32 random bytes in base64, or any long password. Empty: Mailvyo makes one and keeps it in your database. Changing it later breaks old links and stored keys. |
+| `OWNER_EMAIL` | Only this email can create the first (owner) account. Empty: the first sign-up is the owner. |
+| `PUBLIC_BASE` | The public address of your Mailvyo. Empty: the first address it is opened on. |
 | `SELF_HOSTED` | `1` turns billing off. |
 | `ALLOW_SIGNUP` | `1` lets more people create accounts on a self-hosted copy. |
 | `SYSTEM_RESEND_KEY`, `SYSTEM_FROM` (optional) | Lets Mailvyo send its own password-reset emails. |

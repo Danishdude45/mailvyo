@@ -1,6 +1,6 @@
 {
   "name": "mailvyo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Email campaigns and Shopify automations (welcome, abandoned checkout, post-purchase, winback) that send through your own Resend account. Runs on Cloudflare Workers and D1.",
   "license": "MIT",
   "type": "module",
@@ -13,7 +13,31 @@
   },
   "devDependencies": {
     "esbuild": "^0.24.0",
-    "miniflare": "^3.20250718.3",
-    "wrangler": "^3.100.0"
+    "miniflare": "^4.20251001.0",
+    "wrangler": "^4.40.0"
+  },
+  "cloudflare": {
+    "label": "Mailvyo",
+    "products": [
+      "Workers",
+      "D1"
+    ],
+    "categories": [
+      "email"
+    ],
+    "bindings": {
+      "ENC_KEY": {
+        "description": "Any long random password, 32 characters or more. It locks your stored Resend and Shopify keys. Save a copy. Leave it empty and Mailvyo makes one for you."
+      },
+      "OWNER_EMAIL": {
+        "description": "Your email address. Only this email can create the owner account on your new Mailvyo."
+      },
+      "SELF_HOSTED": {
+        "description": "Keep this at 1. It turns billing off: your own copy is free."
+      },
+      "DB": {
+        "description": "Your Mailvyo database: contacts, campaigns and stats. The tables are created on the first visit."
+      }
+    }
   }
 }
