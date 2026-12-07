@@ -9,7 +9,7 @@ const ok = (cond, name, extra) => { if (cond) { pass++; console.log("  ok  " + n
 import { shop, cust, mail, batches, hooks, domains, stripeCalls, outbound, iso } from "./mocks.mjs";
 
 const ENC = crypto.randomBytes(32).toString("base64");
-const script = fs.readFileSync(new URL("../dist/worker.js", import.meta.url), "utf8");
+const script = fs.readFileSync(new URL("../src/worker.js", import.meta.url), "utf8");
 const mk = (vars) => new Miniflare({
   modules: true, script, d1Databases: ["DB"], outboundService: outbound, compatibilityDate: "2025-09-01",
   bindings: { ENC_KEY: ENC, PUBLIC_BASE: "https://mailvyo.test", RESEND_BASE: "https://resend.mock", BATCH_PAUSE_MS: "0", ADMIN_KEY: "admin-secret", STRIPE_SECRET_KEY: "sk_test_x", STRIPE_PRICE_BASE: "price_base", STRIPE_PRICE_PLUS: "price_plus", STRIPE_WEBHOOK_SECRET: "whsec_stripe", ...vars },
@@ -158,11 +158,15 @@ const tokenOf = (h) => h.match(/\/c\/(\d+\.[\w-]+)\/0/)[1];
 await db.prepare("UPDATE sends SET sent_at = ? WHERE id = ?").bind(iso(3600e3), abSend.id).run();
 r = await get(null, "/c/" + tokenOf(ab.html) + "/0", HUMAN);
 ok(r.status === 302 && r.headers.get("location") === "https://shop.test/checkouts/abc/recover", "click goes to the checkout, no UTM on checkout");
+await new Promise((res) => setTimeout(res, 50));
+ok((await q1("SELECT h_click_at FROM sends WHERE id = ?", abSend.id)).h_click_at, "human click counted");
+// a second, different link within 3 seconds looks like a scanner; move the first click back so this one is a person too
+await db.prepare("UPDATE hits SET ts = ? WHERE send_id = ?").bind(iso(60e3), abSend.id).run();
 r = await get(null, "/c/" + tokenOf(ab.html) + "/h", HUMAN);
 ok(r.status === 302 && /utm_source=mailvyo/.test(r.headers.get("location")), "store links get UTM tags", r.headers.get("location"));
 ok((await get(null, "/c/1.forged/0")).status === 404, "forged link refused");
 await new Promise((res) => setTimeout(res, 50));
-ok((await q1("SELECT h_click_at FROM sends WHERE id = ?", abSend.id)).h_click_at, "human click counted");
+ok((await q1("SELECT h_click_at FROM sends WHERE id = ?", abSend.id)).h_click_at, "still a person after two links a minute apart");
 shop.orders = [{ id: "gid://shopify/Order/1", name: "#1001", createdAt: iso(-500), updatedAt: iso(-500), cancelledAt: null, email: "nosub@buyer.test", totalPriceSet: { shopMoney: { amount: "84.50", currencyCode: "USD" } }, customer: cust(2, "nosub@buyer.test", "bob", "NOT_SUBSCRIBED", 2, 124.5, 60000), lineItems: { nodes: [{ title: "Blue Mug", quantity: 2 }] } }];
 await db.prepare("UPDATE workspaces SET last_poll = NULL").run();
 r = await post("a", "/api/settings/poll", {});
@@ -340,6 +344,8 @@ await sh.dispose();
 console.log("one-click deploy");
 const oc = mk({ SELF_HOSTED: "1", ENC_KEY: "", PUBLIC_BASE: "", OWNER_EMAIL: "Boss@Self.test" });
 const ocf = (p, b, c) => oc.dispatchFetch(H + p, { method: b ? "POST" : "GET", headers: { "content-type": "application/json", ...(c ? { cookie: "mv=" + c } : {}) }, body: b ? JSON.stringify(b) : undefined });
+const r0 = await oc.dispatchFetch(H + "/", { redirect: "manual" });
+ok(r0.status === 302 && r0.headers.get("location") === H + "/signup", "a fresh copy opens on sign-up, not the marketing page");
 ok((await ocf("/api/auth/signup", { email: "first@self.test", password: "longenough1", store_name: "X" })).status === 403, "only OWNER_EMAIL can claim the owner account");
 const o1 = await ocf("/api/auth/signup", { email: "boss@self.test", password: "longenough1", store_name: "Boss Shop" });
 ok(o1.status === 200, "owner signs up");
@@ -348,6 +354,8 @@ const mk1 = await odb.prepare("SELECT v FROM meta WHERE k = 'enc_key'").first();
 const og = await odb.prepare("SELECT v FROM meta WHERE k = 'origin'").first();
 ok(mk1 && Buffer.from(mk1.v, "base64").length === 32, "encryption key made and kept when ENC_KEY is empty");
 ok(og && og.v === H, "public address kept from the first visit");
+const r1 = await oc.dispatchFetch(H + "/", { redirect: "manual" });
+ok(r1.status === 302 && r1.headers.get("location") === H + "/login", "after that it opens on log-in");
 const oca = (o1.headers.get("set-cookie") || "").match(/mv=([^;]*)/)[1];
 const okey = await ocf("/api/settings/resend", { key: "re_goodkey_1234567890" }, oca);
 const oset = await (await ocf("/api/settings", null, oca)).json();

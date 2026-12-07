@@ -2,7 +2,7 @@
 # One click: use the "Deploy to Cloudflare" button in the README.
 # By hand: npm install && npx wrangler deploy  (the D1 database is created for you on the first deploy)
 name = "mailvyo"
-main = "src/index.js"
+main = "src/worker.js"
 compatibility_date = "2025-09-01"
 workers_dev = true
 
@@ -21,13 +21,3 @@ crons = ["* * * * *"]
 
 [observability]
 enabled = true
-
-[[rules]]
-type = "Text"
-globs = ["**/*.html", "**/*.sql"]
-fallthrough = true
-
-[[rules]]
-type = "Data"
-globs = ["**/*.webp", "**/*.png"]
-fallthrough = true

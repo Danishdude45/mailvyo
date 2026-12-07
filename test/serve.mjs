@@ -6,7 +6,7 @@ import { shop, cust, domains, outbound, iso } from "./mocks.mjs";
 
 const PORT = 8799, H = `http://localhost:${PORT}`;
 const mf = new Miniflare({
-  modules: true, script: fs.readFileSync(new URL("../dist/worker.js", import.meta.url), "utf8"), d1Databases: ["DB"], outboundService: outbound, compatibilityDate: "2025-09-01", port: PORT,
+  modules: true, script: fs.readFileSync(new URL("../src/worker.js", import.meta.url), "utf8"), d1Databases: ["DB"], outboundService: outbound, compatibilityDate: "2025-09-01", port: PORT,
   bindings: { ENC_KEY: crypto.randomBytes(32).toString("base64"), PUBLIC_BASE: H, RESEND_BASE: "https://resend.mock", BATCH_PAUSE_MS: "0", ADMIN_KEY: "admin", STRIPE_SECRET_KEY: "sk_test", STRIPE_PRICE_BASE: "price_base" },
 });
 await mf.ready;

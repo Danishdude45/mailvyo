@@ -13,11 +13,17 @@ Mailvyo sends email campaigns and runs Shopify automations (welcome, abandoned c
 
 ## What it does
 
-- **Campaigns** to everyone who said yes to email, or only engaged people. Paste your own HTML or write in the editor, preview on desktop and phone, send a test, send now or schedule. Sent in batches of 100.
+- **Workspaces:** one account runs several stores or brands, each with its own audience, sender, lists and stats. Switch between them at the top of the sidebar.
+- **Campaigns** to everyone who said yes to email, to one list, or only engaged people. Paste your own HTML or write in the editor, preview on desktop and phone, run the spam check, send a test, send now or schedule. Sent in batches of 100.
 - **Automations** from your Shopify store: welcome (new subscriber), abandoned checkout, post-purchase and winback (90 days quiet). Each is a series of emails with waits you set. All start switched off.
+- **Audience and lists:** Shopify customers sync by themselves; import a CSV of people who said yes, into a named list if you like.
+- **Engagement:** the people who really read or clicked, hottest first, with one button to write them a personal follow-up from your own mail app. A click webhook can hand real clickers to your CRM.
+- **Delivery:** live checks of your domain (DKIM, SPF, DMARC, link domain) and where your email lands by mailbox provider, with what to change if one is filing you as junk.
+- **Analytics:** revenue from Shopify orders matched to real clicks or opens (or a Mailvyo link), campaign and automation results, and reader rate by provider.
+- **Connect Claude:** a built-in MCP connector at `/mcp` (OAuth). Claude can read results, write and edit campaigns and automation emails, run the spam check and send you tests. It only sends to customers after you say so, and never sees your Resend key or Shopify token.
 - **Guard rails before every send:** consent for marketing flows, an order ends abandoned-checkout and winback emails, no more than one automation email per person in 16 hours, a warm-up limit that starts at 50 a day and doubles every 3 days.
 - **Brakes:** a campaign stops itself if more than 8% bounce, and a store's sending pauses if bounces pass 5% or spam complaints pass 0.2% over 7 days.
-- **Honest numbers:** opens and clicks from email security scanners are filtered out. Revenue is credited to the email a buyer clicked (or opened) in the 5 days before ordering.
+- **Honest numbers:** opens and clicks from email security scanners, Apple Mail preloading and link checkers are filtered out.
 - **Clean list:** hard bounces, spam complaints and unsubscribes come off by themselves (Resend webhooks, signed and checked). One-click unsubscribe headers on every email.
 
 ## Deploy in one click
@@ -61,11 +67,16 @@ Optional: set your own key with `openssl rand -base64 32 | npx wrangler secret p
 | `ALLOW_SIGNUP` | `1` lets more people create accounts on a self-hosted copy. |
 | `SYSTEM_RESEND_KEY`, `SYSTEM_FROM` (optional) | Lets Mailvyo send its own password-reset emails. |
 
+## The code
+
+`src/worker.js` is the whole app in one file, exactly as it runs on mailvyo.com: the API, the cron, the app pages and the MCP connector. Sections are marked with `// src/<part>.js` comments (util, db, workspace, auth, mail, flows, shopify, contacts, campaigns, engage, delivery, track, billing, pages, index, setup, pay, analytics, mcp). Billing and the `pay` section only run on the hosted version; `SELF_HOSTED=1` switches them off. `schema.sql` is the database it creates on start-up, and `pages/homepage.html` is the mailvyo.com front page.
+
 ## Development
 
 ```sh
-npm test            # builds, then runs the end-to-end tests in Miniflare (Resend, Shopify and Stripe are mocked)
-node test/serve.mjs # local preview with sample data at http://localhost:8799 (demo@shop.test / demopassword1)
+npm install
+npm test            # end-to-end tests in Miniflare (Resend, Shopify and Stripe are mocked)
+npm run preview     # local preview with sample data at http://localhost:8799 (demo@shop.test / demopassword1)
 ```
 
 ## License

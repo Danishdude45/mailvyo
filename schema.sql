@@ -157,6 +157,41 @@ CREATE TABLE IF NOT EXISTS log (
 );
 CREATE INDEX IF NOT EXISTS log_ws ON log (ws, id);
 
+-- Lists: named groups of people inside a workspace. A campaign can go to one list.
+CREATE TABLE IF NOT EXISTS lists (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ws TEXT NOT NULL, name TEXT NOT NULL, created_at TEXT NOT NULL,
+  UNIQUE (ws, name)
+);
+CREATE TABLE IF NOT EXISTS list_members (
+  list_id INTEGER NOT NULL, contact_id INTEGER NOT NULL, added_at TEXT NOT NULL,
+  PRIMARY KEY (list_id, contact_id)
+);
+CREATE INDEX IF NOT EXISTS list_members_contact ON list_members (contact_id);
+
+-- Every open and click, with who answered it (people or scanners), for engagement scores and delivery checks.
+CREATE TABLE IF NOT EXISTS hits (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ws TEXT NOT NULL, send_id INTEGER NOT NULL, kind TEXT NOT NULL,  -- open | click
+  idx INTEGER, ts TEXT NOT NULL, secs REAL, org TEXT, country TEXT, ua TEXT,
+  machine INTEGER NOT NULL DEFAULT 0, reason TEXT
+);
+CREATE INDEX IF NOT EXISTS hits_send ON hits (send_id);
+CREATE INDEX IF NOT EXISTS hits_ws ON hits (ws, ts);
+
+-- Your own follow-up with engaged people (Engagement page).
+CREATE TABLE IF NOT EXISTS marks (
+  ws TEXT NOT NULL, contact_id INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'new',               -- new | emailed | replied | meeting | not a fit
+  note TEXT, first_emailed_at TEXT, last_emailed_at TEXT, email_count INTEGER NOT NULL DEFAULT 0, updated_at TEXT,
+  PRIMARY KEY (ws, contact_id)
+);
+
+-- Who runs the mailboxes of each email domain (from its MX records), for the delivery check.
+CREATE TABLE IF NOT EXISTS mx_cache (
+  domain TEXT PRIMARY KEY, kind TEXT, checked_at TEXT
+);
+
 -- Self-host settings kept by the app itself (a generated ENC_KEY, the public address).
 CREATE TABLE IF NOT EXISTS meta (
   k TEXT PRIMARY KEY,
