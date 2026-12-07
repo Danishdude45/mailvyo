@@ -200,6 +200,21 @@ h1 em{margin-left:-3px}
 .faq details[open] summary:after{content:"\2212"}
 .faq p{margin:10px 0 0;color:var(--muted);max-width:720px}
 #faq{border-bottom:0}
+.mock.chat{min-height:580px}
+.mock .chatc{left:4%;top:5%;width:90%;padding:0 0 20px}
+.bub{margin:16px 22px 0;padding:12px 16px;border-radius:16px;font-size:16px;line-height:1.45}
+.bub.me{margin-left:auto;width:fit-content;max-width:80%;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+.bub.ai{max-width:88%;background:#fff;border:1px solid var(--soft);border-bottom-left-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 22px 0}
+.chip{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:7px 9px;border-radius:6px;background:#e8e2d6;color:var(--navy)}
+.chip.ok:before{content:"\2713  ";color:var(--red-ink)}
+.connect{margin-top:30px;border:2px solid var(--rule);background:var(--card);padding:20px 22px}
+.connect b{display:block;font:600 14px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red-ink)}
+.connect .cx{display:flex;gap:8px;margin:12px 0 12px;min-width:0}
+.connect code{flex:1;min-width:0;background:var(--navy);color:#fff;padding:12px 14px;border-radius:4px;font:600 17px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.cbtn{flex:none;border:2px solid var(--navy);background:transparent;color:var(--navy);border-radius:4px;padding:0 16px;font:700 15px var(--sans);cursor:pointer}
+.connect span{color:var(--muted);font-size:16px}
+@media (max-width:760px){.mock.chat{min-height:0}.mock .chatc{width:100%}.connect{padding:18px 16px}.connect code{font-size:14px;padding:12px 10px}.cbtn{padding:0 12px}}
 @media (max-width:1180px){nav.main{gap:22px}nav.main a,.login{font-size:17px}}
 @media (max-width:980px){
 .band .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.band h2{grid-column:1/-1}
@@ -331,6 +346,40 @@ h1 em{margin-left:-3px}
   </div>
 </section>
 
+<section class="part" id="claude">
+  <div class="wrap">
+    <span class="kicker">Write it with Claude</span>
+    <h2 class="big">Ask Claude. <em>It works in Mailvyo.</em></h2>
+    <p class="intro">Add Mailvyo to Claude as a connector, then ask in plain words. Claude writes the email in the right store, checks it, sends you a test, and waits for your go before anything reaches a customer.</p>
+    <div class="split after">
+      <div>
+        <ul class="guards">
+          <li><svg viewBox="0 0 32 32"><path d="M5 27l4-1 16-16-3-3L6 23z"/><path d="M19 10l3 3"/></svg><div><b>Writes the email for you</b><span>Campaigns and automation emails in your brand color, with your merge tags and your products, saved as drafts you can open and edit in Mailvyo.</span></div></li>
+          <li><svg viewBox="0 0 32 32"><path d="M4 26h24M8 22V14M14 22V9M20 22V12M26 22V5"/></svg><div><b>Knows your numbers</b><span>Ask which email made money last month, who clicked, or why Yahoo is low. Claude answers from your real results, not a guess.</span></div></li>
+          <li><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="2"/><path d="M10 16l4 4 8-8"/></svg><div><b>Tests before anything goes out</b><span>Every draft gets the spam check and a test to your own inbox first.</span></div></li>
+          <li><svg viewBox="0 0 32 32"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path d="M11 16l4 4 7-8"/></svg><div><b>You say when</b><span>Claude can only schedule a campaign after you tell it to. It never sees your Resend key or Shopify token, and you can disconnect it any time.</span></div></li>
+        </ul>
+        <div class="connect">
+          <b>Connector address</b>
+          <div class="cx"><code id="mcp-url">https://mailvyo.com/mcp</code><button type="button" class="cbtn" onclick="navigator.clipboard&&navigator.clipboard.writeText('https://mailvyo.com/mcp').then(()=>{this.textContent='Copied'})">Copy</button></div>
+          <span>In Claude, add a custom connector with this address. Log in to Mailvyo, click Allow, and you are set. Works with the hosted and the self-hosted version (use your own address).</span>
+        </div>
+      </div>
+      <div class="stage mock chat" aria-hidden="true">
+        <div class="card chatc">
+          <div class="pv-top"><span class="dots"><i></i><i></i><i></i></span>Claude</div>
+          <p class="bub me">Write a December gift guide for QuickWood with our three best sellers, and send me a test.</p>
+          <div class="chips"><span class="chip">list_campaigns</span><span class="chip">create_campaign</span><span class="chip ok">check_email: all good</span><span class="chip ok">send_test_campaign</span></div>
+          <p class="bub ai">Done. <b>“The December shop guide”</b> is saved as a draft for 1,098 subscribers, and the test is in your inbox. Want me to schedule it for Tuesday at 9 am?</p>
+          <p class="bub me">Yes, Tuesday 9 am.</p>
+          <div class="chips"><span class="chip ok">schedule_campaign</span></div>
+        </div>
+        <p class="mock-note">Sample conversation</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="part" id="yours">
   <div class="wrap">
     <span class="kicker">Yours</span>
@@ -356,7 +405,7 @@ h1 em{margin-left:-3px}
         <span class="plan-k">Hosted</span>
         <div class="amt">$9<small>a month per store</small></div>
         <p class="pm">We run it, update it and keep it working. You just send.</p>
-        <ul><li>Campaigns, all four automations, Engagement and Delivery</li><li>Shopify connection</li><li>Up to 10,000 contacts, then $29 a month</li><li>Updates and fixes included</li><li>14-day free trial, no card needed</li></ul>
+        <ul><li>Campaigns, all four automations, Engagement and Delivery</li><li>Shopify connection</li><li>Connect Claude to write and check your emails</li><li>Up to 10,000 contacts, then $29 a month</li><li>Updates and fixes included</li><li>14-day free trial, no card needed</li></ul>
         <div id="cta-open" hidden>
           <p style="margin:26px 0 0"><a class="btn" href="/signup">Start your free trial <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
         </div>
@@ -374,7 +423,7 @@ h1 em{margin-left:-3px}
         <span class="plan-k">Open source</span>
         <div class="amt">Free<small>MIT license</small></div>
         <p class="pm">The same app, on your own Cloudflare account. You run it, you own all of it.</p>
-        <ul><li>Every feature of the hosted version</li><li>Deploys to Cloudflare Workers and D1; the free plan covers small stores</li><li>Your data never leaves your own account</li><li>Use your own link domain for tracked links</li><li>Change anything. MIT lets you modify it, use it for clients and sell it</li></ul>
+        <ul><li>Every feature of the hosted version, Claude connector included</li><li>Deploys to Cloudflare Workers and D1; the free plan covers small stores</li><li>Your data never leaves your own account</li><li>Use your own link domain for tracked links</li><li>Change anything. MIT lets you modify it, use it for clients and sell it</li></ul>
         <pre class="code" aria-label="Install"><code>git clone https://github.com/Danishdude45/mailvyo
 cd mailvyo &amp;&amp; npm install
 npx wrangler deploy   # after the 3 setup steps in the README</code></pre>
@@ -393,12 +442,13 @@ npx wrangler deploy   # after the 3 setup steps in the README</code></pre>
       <details><summary>Do I need Shopify?</summary><p>Only for the automations and revenue tracking. Campaigns, Engagement and Delivery work with any list you import.</p></details>
       <details><summary>Can I move over from Mailchimp or Klaviyo?</summary><p>Yes. Export your list as a CSV and import it. Only bring people who said yes to your email. Anyone who unsubscribed here stays off.</p></details>
       <details><summary>What happens if I stop paying?</summary><p>Sending pauses at the end of your plan. Your account, your list and your stats stay, and you can export everything. You can also move to the free self-hosted version.</p></details>
+      <details><summary>How does Claude work with Mailvyo?</summary><p>Mailvyo has a built-in connector (an MCP server). Add https://mailvyo.com/mcp as a custom connector in Claude, log in and click Allow. Claude can then read your results, write and edit campaigns and automation emails, run the spam check and send you tests. It can only send a campaign to customers after you tell it to, and it never sees your Resend key or Shopify token.</p></details>
       <details><summary>Is the open-source version limited?</summary><p>No. It is the same app with billing switched off. You host it, update it and support it yourself.</p></details>
     </div>
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>© 2026 Mailvyo · Open source under the MIT license</span><span><a href="#campaigns">Campaigns</a> · <a href="#automations">Automations</a> · <a href="#after">After the send</a> · <a href="#pricing">Pricing</a> · <a href="#faq">Questions</a> · <a href="/login">Log in</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Mailvyo · Open source under the MIT license</span><span><a href="#campaigns">Campaigns</a> · <a href="#automations">Automations</a> · <a href="#after">After the send</a> · <a href="#claude">Claude</a> · <a href="#pricing">Pricing</a> · <a href="#faq">Questions</a> · <a href="/login">Log in</a></span></div></footer>
 <script>
 (function () {
   const mv = window.MV || {};
