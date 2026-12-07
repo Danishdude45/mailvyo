@@ -2,6 +2,10 @@
 
 Send the newsletter. Automate the follow-up.
 
+[![Inside Mailvyo: watch the product tour](docs/inside-mailvyo.jpg)](https://mailvyo.com/tour.mp4)
+
+**[Watch the 80-second product tour](https://mailvyo.com/tour.mp4)** or try it at [mailvyo.com](https://mailvyo.com).
+
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Danishdude45/mailvyo)
 
 One click puts your own copy on your Cloudflare account: the Worker, its database and the every-minute cron. Free under the MIT license. Or use the hosted version at [mailvyo.com](https://mailvyo.com) for $9 a month per store.
